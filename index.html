@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableJet — 原生极速、生产安全优先的 Windows 数据库工作台</title>
+  <meta name="description" content="TableJet 是一款零 JVM、零 Electron 的原生 Windows 64 位数据库客户端。秒开低内存，内置生产库防误操作、隐私优先 AI SQL 优化、ER 建模与跨库结构同步、SSH 跳板机与多格式数据字典。" />
+  <meta property="og:title" content="TableJet — 原生极速 Windows 数据库工作台" />
+  <meta property="og:description" content="零 JVM / 零 Electron，常规仅占几十 MB 内存。生产库防手滑护栏、不传表数据的 AI SQL 优化与耗时校验、ER 建模与跨库结构同步。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="alternate icon" type="image/png" href="./assets/logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="./assets/logo.png" alt="TableJet" width="26" height="26" />
+        <span class="brand-name">TableJet</span>
+        <span class="brand-tag">v1.0 公测版</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-i18n="nav.features">核心能力</a>
+        <a href="#compare" data-i18n="nav.compare">架构差异</a>
+        <a href="#pricing" data-i18n="nav.pricing">定价</a>
+        <a href="#security" data-i18n="nav.security">安全与校验</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn-ghost" type="button" title="Switch language">EN</button>
+        <a class="btn-primary btn-sm" href="#download" data-i18n="nav.download">免费下载</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge" data-i18n="hero.badge">原生 Win64 编译 · 零 JVM / 零 Electron · 纯离线运行</div>
+          <h1 data-i18n="hero.title">秒开低内存的 Windows 原生数据库工作台</h1>
+          <p class="hero-sub" data-i18n="hero.sub">
+            受够了动辄吃掉 1 GB 内存的臃肿客户端，或几千元的昂贵授权？TableJet 用原生机器码构建，把生产库防误操作、隐私优先 AI SQL 优化、ER 建模同步与 10 种数据库引擎装进一个轻快干净的桌面工具。
+          </p>
+          <div class="hero-cta">
+            <a id="heroDownloadBtn" class="btn-primary btn-lg" href="#download" data-i18n="hero.cta_dl">免费下载 Windows 64 位</a>
+            <a class="btn-outline btn-lg" href="#pricing" data-i18n="hero.cta_pro">了解 Free 与 Pro 定价</a>
+          </div>
+          <p class="hero-note" data-i18n="hero.note">公测期全功能免费开放体验 · 核心日常功能永久免费 · 无需注册登录</p>
+
+          <div class="stats-row">
+            <div class="stat">
+              <div class="stat-val">&lt; 0.5s</div>
+              <div class="stat-lbl" data-i18n="stat.start">冷启动速度</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val">~35 MB</div>
+              <div class="stat-lbl" data-i18n="stat.ram">常规内存占用</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val">10+</div>
+              <div class="stat-lbl" data-i18n="stat.engines">主流与信创引擎</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val" data-i18n="stat.privacy_val">0 字节</div>
+              <div class="stat-lbl" data-i18n="stat.privacy">业务数据上传</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Product Preview Window -->
+        <div class="hero-visual">
+          <div class="preview-tabs" role="tablist" aria-label="Feature preview">
+            <button class="ptab active" type="button" data-scene="ai" data-i18n="ptab.ai">AI SQL 优化对比</button>
+            <button class="ptab" type="button" data-scene="guard" data-i18n="ptab.guard">生产防手滑拦截</button>
+            <button class="ptab" type="button" data-scene="sync" data-i18n="ptab.sync">跨库结构对比同步</button>
+          </div>
+          <div class="app-window">
+            <div class="app-titlebar">
+              <div class="tb-left">
+                <img src="./assets/logo.png" alt="" width="16" height="16" />
+                <strong>TableJet</strong>
+                <span class="tb-pro">PRO</span>
+                <span class="tb-menu" data-i18n="mock.menu">编辑 &nbsp; 模型 &nbsp; 收藏 &nbsp; 工具 &nbsp; 帮助</span>
+              </div>
+              <div class="tb-right">
+                <span id="mockIsland" class="tb-island" data-i18n="mock.island">AI 对比完成 · 耗时 -94%</span>
+              </div>
+            </div>
+            <div class="prod-banner">
+              <span class="prod-dot"></span>
+              <span data-i18n="mock.prod">生产环境 · prod-orders-master (MySQL 8.0 via SSH 跳板机) · 写入自动安全校验</span>
+            </div>
+            <div class="app-body">
+              <aside class="app-sidebar">
+                <div class="side-title" data-i18n="mock.conns">连接管理</div>
+                <div class="tree-item active"><span class="dot dot-red"></span> prod-orders (MySQL 8)</div>
+                <div class="tree-sub">├── orders (1.28M 行)</div>
+                <div class="tree-sub">├── order_items</div>
+                <div class="tree-sub">└── customers</div>
+                <div class="tree-item"><span class="dot dot-amber"></span> staging-pg16 (PostgreSQL)</div>
+                <div class="tree-item"><span class="dot dot-green"></span> local-redis (20万 Hash)</div>
+                <div class="tree-item"><span class="dot dot-blue"></span> xinchuang-kb (KingbaseES)</div>
+              </aside>
+
+              <!-- Scene 1: AI SQL Optimizer -->
+              <div class="app-main scene-panel" data-panel="ai">
+                <div class="sql-pane">
+                  <div class="pane-head">
+                    <span data-i18n="mock.sql_tab">查询 — slow_order_report.sql</span>
+                    <span class="chip-blue" data-i18n="mock.ai_chip">AI 优化 · 不传表数据</span>
+                  </div>
+                  <pre class="code-box"><code><span class="kw">SELECT</span> o.id, c.name, <span class="kw">SUM</span>(i.amount) <span class="kw">AS</span> total
+<span class="kw">FROM</span> orders o
+<span class="kw">JOIN</span> customers c <span class="kw">ON</span> c.id = o.customer_id
+<span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.id
+<span class="kw">WHERE</span> o.created_at &gt;= <span class="str">'2026-11-01'</span> <span class="kw">AND</span> o.status = 2
+<span class="kw">GROUP BY</span> o.id, c.name;</code></pre>
+                </div>
+                <div class="diff-pane">
+                  <div class="diff-row">
+                    <div>
+                      <div class="diff-lbl" data-i18n="mock.before">原 SQL 实测耗时</div>
+                      <div class="diff-num bad">1,480 ms</div>
+                    </div>
+                    <div class="diff-arrow">→</div>
+                    <div>
+                      <div class="diff-lbl" data-i18n="mock.after">AI 索引 + 改写后</div>
+                      <div class="diff-num good">86 ms</div>
+                    </div>
+                    <div class="diff-badge" data-i18n="mock.verified">结果集哈希 100% 一致</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 2: Prod Guard -->
+              <div class="app-main scene-panel hidden" data-panel="guard">
+                <div class="sql-pane">
+                  <div class="pane-head">
+                    <span>prod_cleanup.sql</span>
+                    <span class="chip-red" data-i18n="mock.guard_chip">高危拦截 · 焦点在取消</span>
+                  </div>
+                  <pre class="code-box"><code><span class="kw">DELETE FROM</span> orders;  <span class="cmt">-- 漏写 WHERE 条件！</span></code></pre>
+                </div>
+                <div class="guard-dialog">
+                  <div class="guard-title" data-i18n="mock.guard_title">⚠ 生产库高危操作拦截</div>
+                  <div class="guard-line" data-i18n="mock.guard_count">第 1 行 DELETE orders：预计影响 <strong>12,840 行（整张表）</strong></div>
+                  <div class="guard-input-row">
+                    <span data-i18n="mock.guard_input">输入库名 <code>shop_prod</code> 才可解锁执行</span>
+                    <span class="guard-btn-cancel" data-i18n="mock.guard_cancel">取消（默认焦点）</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 3: Cross-Engine Schema Sync -->
+              <div class="app-main scene-panel hidden" data-panel="sync">
+                <div class="sql-pane">
+                  <div class="pane-head">
+                    <span data-i18n="mock.sync_tab">结构对比：MySQL 8.0 → PostgreSQL 16</span>
+                    <span class="chip-blue" data-i18n="mock.sync_chip">事务同步 · 识别改名</span>
+                  </div>
+                  <div class="sync-list">
+                    <div class="sync-item"><span class="sync-tag add">+ 表</span> <code>audit_logs</code> (8 字段 · 2 索引)</div>
+                    <div class="sync-item"><span class="sync-tag ren">⇄ 改名</span> <code>orders.cust_id → customer_id</code> (保留数据)</div>
+                    <div class="sync-item"><span class="sync-tag mod">~ 类型</span> <code>DATETIME → TIMESTAMP</code> + 外键映射</div>
+                  </div>
+                </div>
+                <div class="diff-pane">
+                  <div class="diff-row">
+                    <span style="font-size:12px;color:#3b4252;" data-i18n="mock.sync_foot">PostgreSQL / SQLite 全程单事务执行，异常自动整体回滚</span>
+                    <span class="diff-badge" data-i18n="mock.sync_ok">预览 SQL 后勾选同步</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="visual-caption" data-i18n="hero.visual_cap">点击上方标签切换查看核心场景 · Windows 64 位原生界面</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engines -->
+    <section class="engines-bar">
+      <div class="container">
+        <div class="engines-label" data-i18n="engines.label">一个原生客户端，覆盖全栈开发与政企信创数据库</div>
+        <div class="engines-list">
+          <span class="eng-pill">MySQL</span>
+          <span class="eng-pill">MariaDB</span>
+          <span class="eng-pill">PostgreSQL</span>
+          <span class="eng-pill">SQLite</span>
+          <span class="eng-pill">Redis</span>
+          <span class="eng-pill">MongoDB</span>
+          <span class="eng-pill">SQL Server</span>
+          <span class="eng-pill">Oracle</span>
+          <span class="eng-pill pro">人大金仓 KingbaseES <em>Pro</em></span>
+          <span class="eng-pill pro">达梦 DM8 <em>Pro</em></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="feat.heading">每一项功能，都围绕真实生产现场打磨</h2>
+          <p data-i18n="feat.sub">拒绝堆砌花哨噱头，专注解决开发与 DBA 每天最怕出事故、最耗时间的六个环节。</p>
+        </div>
+        <div class="feat-grid">
+          <article class="card">
+            <div class="card-tag tag-free" data-i18n="tag.free">免费核心</div>
+            <h3 data-i18n="feat.1.title">生产库多重防误操作护栏</h3>
+            <p data-i18n="feat.1.desc">给连接标明开发/测试/生产红橙绿环境带；生产库写入需手输库名二次确认；无 WHERE 的 DELETE/UPDATE 先自动 <code>COUNT(*)</code> 预估影响行数再放行；支持会话级真正只读锁与手动提交回滚。</p>
+          </article>
+          <article class="card">
+            <div class="card-tag tag-free" data-i18n="tag.free">免费核心</div>
+            <h3 data-i18n="feat.2.title">原生极速 + 20 万字段 Redis 秒开</h3>
+            <p data-i18n="feat.2.desc">Object Pascal 原生 Win64 编译，无 JVM 预热卡顿、无 Electron 内存暴涨；内置 SSH 隧道与跳板机；20 万字段 Redis Hash 分页加载不到 1 秒；支持 512 MB 超大 SQL 文件分批导入与断线诊断。</p>
+          </article>
+          <article class="card">
+            <div class="card-tag tag-pro">Pro</div>
+            <h3 data-i18n="feat.3.title">隐私优先 AI SQL 优化与实测校验</h3>
+            <p data-i18n="feat.3.desc">坚决不读、不传任何业务表数据，只将表结构、索引、行数统计与 EXPLAIN 发给你自选的模型（DeepSeek / 千问 / Claude / OpenAI / 本地 Ollama）。改写后支持一键对比实测耗时，并用摘要校验结果集 100% 一致。</p>
+          </article>
+          <article class="card">
+            <div class="card-tag tag-pro">Pro</div>
+            <h3 data-i18n="feat.4.title">可视化 ER 建模 &amp; 跨库结构同步</h3>
+            <p data-i18n="feat.4.desc">从已有库一键逆向 ER 关系图、自动分层防交叉布局，在线改表后自动生成差异 DDL 安全同步；结构对比支持 MySQL ↔ PostgreSQL ↔ SQLite 跨类型比对与字段改名保留数据。</p>
+          </article>
+          <article class="card">
+            <div class="card-tag tag-pro">Pro</div>
+            <h3 data-i18n="feat.5.title">一键交付 Word / Excel 数据字典</h3>
+            <p data-i18n="feat.5.desc">一键生成带 Word 自动目录域的 <code>.docx</code> 文档和带目录页的分表 <code>.xlsx</code> 工作簿，直接用于项目验收与团队文档。同时永久免费保留 HTML 网页与 Markdown 数据字典导出。</p>
+          </article>
+          <article class="card">
+            <div class="card-tag tag-free" data-i18n="tag.free">免费核心</div>
+            <h3 data-i18n="feat.6.title">会话锁排查 &amp; 执行计划诊断</h3>
+            <p data-i18n="feat.6.desc">实时查看活跃会话、锁等待阻塞链（谁挡住了谁）与长事务，支持安全中止查询；树形可视化 EXPLAIN 执行计划，高亮全表扫描并给出建索引建议。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Comparison (Zero competitor name-dropping) -->
+    <section id="compare" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="cmp.heading">为什么坚持原生 Win64 编译架构？</h2>
+          <p data-i18n="cmp.sub">对比常见三类桌面客户端技术路线，把底层性能、安全护栏与离线能力摊开来看。</p>
+        </div>
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp.col.dim">评估维度</th>
+                <th class="hl" data-i18n="cmp.col.tj">TableJet（原生 Win64）</th>
+                <th data-i18n="cmp.col.jvm">传统 JVM 架构客户端</th>
+                <th data-i18n="cmp.col.web">Electron / Web 封装客户端</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmp.r1">启动速度与内存占用</td>
+                <td class="hl" data-i18n="cmp.r1.tj">原生机器码秒开，常规仅占 ~35–80 MB</td>
+                <td data-i18n="cmp.r1.jvm">需虚拟机预热，常驻通常 600 MB 以上</td>
+                <td data-i18n="cmp.r1.web">内置独立浏览器内核，多标签下内存攀升快</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r2">生产库防误操作</td>
+                <td class="hl" data-i18n="cmp.r2.tj">红橙绿环境带 + 输库名确认 + 无 WHERE 自动 COUNT(*) 预估行数</td>
+                <td data-i18n="cmp.r2.jvm">通常需手动配置连接类型与二次确认规则</td>
+                <td data-i18n="cmp.r2.web">多为通用弹窗提示，缺少服务端会话级只读锁</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r3">AI 辅助与数据边界</td>
+                <td class="hl" data-i18n="cmp.r3.tj">仅传 DDL/索引/执行计划（0 字节表数据），支持本地 Ollama 与耗时结果校验</td>
+                <td data-i18n="cmp.r3.jvm">多依赖云端扩展或商业订阅插件</td>
+                <td data-i18n="cmp.r3.web">常绑定云端账号或仅做简单 SQL 生成</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r4">结构治理与交付输出</td>
+                <td class="hl" data-i18n="cmp.r4.tj">内置 ER 画布同步、跨引擎结构比对及 Word/Excel 数据字典</td>
+                <td data-i18n="cmp.r4.jvm">完整建模与同步能力通常归属高阶商业版</td>
+                <td data-i18n="cmp.r4.web">偏向轻量查询浏览，较少覆盖跨库同步与交付文档</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r5">断网内网与信创适配</td>
+                <td class="hl" data-i18n="cmp.r5.tj">纯本地运行 + Ed25519 离线激活，内置 SSH 跳板机与国产库支持</td>
+                <td data-i18n="cmp.r5.jvm">内网常需手动离线准备驱动与运行环境</td>
+                <td data-i18n="cmp.r5.web">部分功能依赖在线登录或云端服务</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r6">授权与使用方式</td>
+                <td class="hl" data-i18n="cmp.r6.tj"><strong>核心永久免费 · Pro 一次性买断（￥79 / $29）</strong></td>
+                <td data-i18n="cmp.r6.jvm">高级功能多按年或按月持续订阅</td>
+                <td data-i18n="cmp.r6.web">多采用团队按席位月付 SaaS 订阅</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="dl-box">
+          <div>
+            <h2 data-i18n="dl.heading">下载 TableJet v1.0.0（Windows 64 位）</h2>
+            <p data-i18n="dl.sub">内置 MySQL / PostgreSQL / SQLite / SSH 驱动与可选 SQL Server ODBC 18 组件，安装即用，不写开机自启，不修改全局 PATH。</p>
+            <div class="dl-buttons">
+              <a id="dlGithub" class="btn-primary btn-lg" href="#" target="_blank" rel="noopener" data-i18n="dl.github">GitHub Releases 官方下载</a>
+              <button id="dlMirrorBtn" class="btn-outline btn-lg" type="button" data-i18n="dl.mirror">国内高速分流 / 进群获取</button>
+            </div>
+          </div>
+          <div class="hash-card">
+            <div class="hash-head">
+              <span>TableJet-Setup-1.0.0-x64.exe</span>
+              <button id="copyShaBtn" class="btn-mini" type="button" data-i18n="dl.copy_sha">复制 SHA-256</button>
+            </div>
+            <code id="shaValue" class="hash-val"></code>
+            <p class="hash-tip" data-i18n="dl.sha_tip">下载后可用 PowerShell <code>Get-FileHash</code> 核对文件完整性。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="price.heading">简单透明的买断制，不绑架你的日常工作</h2>
+          <p data-i18n="price.sub">当前处于 v1.0 公测验证期，欢迎免费下载试用并进群反馈；后续正式版上线时早鸟支持者可享特惠买断价。</p>
+          <div class="currency-toggle" role="group" aria-label="Currency">
+            <button id="curCNY" class="seg active" type="button">国内人民币 (￥)</button>
+            <button id="curUSD" class="seg" type="button">Global USD ($)</button>
+          </div>
+        </div>
+
+        <div class="price-grid">
+          <!-- Free -->
+          <div class="price-card">
+            <div class="p-tier">Free</div>
+            <div class="p-price"><span class="p-num" data-cny="￥0" data-usd="$0">￥0</span> <span class="p-unit" data-i18n="price.forever">永久免费</span></div>
+            <p class="p-desc" data-i18n="price.free.desc">适合个人学习与日常 SQL 开发，无广告、无连接数限制。</p>
+            <ul class="p-list" data-i18n-list="price.free.list">
+              <li>MySQL / MariaDB / PostgreSQL / SQLite / Redis / MongoDB / SQL Server / Oracle</li>
+              <li>SSH 隧道与跳板机、生产防误操作护栏</li>
+              <li>SQL 编辑提示、执行计划、表格编辑、导入导出与 SQL 转存</li>
+              <li>HTML / Markdown 数据字典导出</li>
+              <li>会话与锁排查、备份管理</li>
+            </ul>
+            <a class="btn-outline btn-block" href="#download" data-i18n="price.free.cta">直接免费下载</a>
+          </div>
+
+          <!-- Pro -->
+          <div class="price-card featured">
+            <div class="p-ribbon" data-i18n="price.pro.ribbon">早鸟特惠 · 限量</div>
+            <div class="p-tier">Pro</div>
+            <div class="p-price">
+              <span class="p-num" data-cny="￥79" data-usd="$29">￥79</span>
+              <span class="p-old" data-cny="￥199" data-usd="$59">￥199</span>
+              <span class="p-unit" data-i18n="price.onetime">一次性买断</span>
+            </div>
+            <p class="p-desc" data-i18n="price.pro.desc">永久使用当前及 1 年内全部新版本；个人免机器码离线激活，换电脑无需找客服。</p>
+            <ul class="p-list" data-i18n-list="price.pro.list">
+              <li>包含 Free 版全部能力</li>
+              <li><strong>ER 可视化数据库建模</strong>、逆向工程与一键差异同步</li>
+              <li><strong>跨库结构对比与同步</strong>（含 MySQL ↔ PG ↔ SQLite）</li>
+              <li><strong>隐私优先 AI SQL 优化</strong> + 实测耗时与结果集校验</li>
+              <li>一键导出带自动目录的 <strong>Word / Excel 数据字典</strong></li>
+              <li>支持国产信创库（<strong>人大金仓 KingbaseES / 达梦 DM</strong>）</li>
+              <li>纯离线 Ed25519 激活码（断网内网可用）</li>
+            </ul>
+            <button id="buyProBtn" class="btn-primary btn-block" type="button" data-i18n="price.pro.cta">锁定 Pro 早鸟资格</button>
+            <div class="p-foot-note" data-i18n="price.pro.note">公测期间参与有效 Bug 反馈，免费赠送 Pro 早鸟买断码。</div>
+          </div>
+
+          <!-- Team / Enterprise -->
+          <div class="price-card">
+            <div class="p-tier">Team / Enterprise</div>
+            <div class="p-price">
+              <span class="p-num" data-cny="￥599" data-usd="$149">￥599</span>
+              <span class="p-unit" data-i18n="price.team.unit">5 席位买断</span>
+            </div>
+            <p class="p-desc" data-i18n="price.team.desc">适合中小研发团队、软件外包与政企驻场交付团队，支持机器码绑定与发票。</p>
+            <ul class="p-list" data-i18n-list="price.team.list">
+              <li>包含 Pro 全部功能（5 席位起，可按需增购）</li>
+              <li>支持企业内网机器码绑定或团队统一离线授权</li>
+              <li>提供增值税发票 / 海外正式 Invoice 报销凭证</li>
+              <li>优先 Bug 响应与国产信创环境适配支持</li>
+              <li><strong>附赠 ProjectFlow 私有化一键部署交付套件内测资格</strong></li>
+            </ul>
+            <button id="buyTeamBtn" class="btn-outline btn-block" type="button" data-i18n="price.team.cta">咨询团队采购 / 申请内测</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section id="security" class="section">
+      <div class="container">
+        <div class="sec-grid">
+          <div>
+            <h2 data-i18n="sec.heading">把安全与透明放在第一位</h2>
+            <p data-i18n="sec.sub">程序员敢把数据库客户端装在工作电脑上，靠的不是口号，而是可验证的边界。</p>
+          </div>
+          <div class="sec-items">
+            <div class="sec-item">
+              <h4 data-i18n="sec.1.t">零遥测、零云端上传密码</h4>
+              <p data-i18n="sec.1.d">所有连接密码、SSH 私钥口令与 AI Key 均通过 Windows DPAPI 加密保存在你本机用户目录，绝不上传第三方服务器。</p>
+            </div>
+            <div class="sec-item">
+              <h4 data-i18n="sec.2.t">AI 优化绝不读取业务行数据</h4>
+              <p data-i18n="sec.2.d">在“AI 优化”窗口的「发送的内容」页中，你可以逐字审查发给大模型的原文：仅含 SQL、表结构、索引与执行计划。</p>
+            </div>
+            <div class="sec-item">
+              <h4 data-i18n="sec.3.t">关于 Windows SmartScreen 与杀毒误报说明</h4>
+              <p data-i18n="sec.3.d">早期独立软件在未积累足够下载信誉或尚未配备商业签名证书前，Windows SmartScreen 或 360 可能会弹出未知发布者提示。我们每次发布都随包公开完整文件清单与 SHA-256 哈希供核验，不加壳、不注入、不设开机自启。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="faq.heading">常见问题</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary data-i18n="faq.1.q">什么是“买断 + 1 年免费更新”？一年后还能继续用吗？</summary>
+            <p data-i18n="faq.1.a">当然可以。采用透明的「永久回退买断」模式：在您购买后的 1 年内发布的所有 TableJet 版本，您可以永久无限期使用，绝不会到期锁定。1 年后仅在您想升级到更新的大版本时才可按需续费更新。</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.2.q">客户现场是纯内网 / 断网环境，能激活 Pro 吗？</summary>
+            <p data-i18n="faq.2.a">完全可以。TableJet 使用纯本地 Ed25519 非对称签名校验离线激活码（TJ1. 开头），全程不发起任何联网验证请求，拷贝粘贴激活码即可立即生效。</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.3.q">个人 Pro 版换了新电脑，或者公司和家里两台电脑都要用怎么办？</summary>
+            <p data-i18n="faq.3.a">个人 Pro 版采用免机器码签名授权，只要是您本人使用的电脑（例如公司台式机 + 个人笔记本）均可直接激活，重装系统或换机只需重新粘贴激活码，不用等人工解绑。</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.4.q">老版本 E-Dbview 用户升级到 TableJet 会丢失连接吗？</summary>
+            <p data-i18n="faq.4.a">不会。TableJet 启动时会自动兼容读取您原有的配置目录与已保存的连接、文件夹、查询草稿和模型文件，零迁移成本。</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.5.q">除了数据库客户端，我看到团队版提到了 ProjectFlow，是什么？</summary>
+            <p data-i18n="faq.5.a">ProjectFlow 是我们同团队打磨的私有化项目一键交付桌面套件：覆盖代码扫描、离线内网环境搭建（MySQL 主从/K3s 高可用/常见中间件）、一键上线回滚、等保 2.0 三级自查与自动导出 Word 交付文档。进群或购买团队版即可申请内测。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>TableJet</strong>
+        <span data-i18n="footer.copy"> · 原生 Windows 数据库工作台 · 纯本地运行</span>
+      </div>
+      <div class="footer-links">
+        <a id="footerIssues" href="https://github.com/easyhjf/tablejet/issues" target="_blank" rel="noopener" data-i18n="footer.issues">问题反馈 (Issues)</a>
+        <a id="footerCommunity" href="#community" data-i18n="footer.community">QQ 交流群</a>
+        <a id="footerEmail" href="mailto:2444100685@qq.com">2444100685@qq.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Checkout / Contact Modal -->
+  <div id="checkoutModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">TableJet</h3>
+        <button id="modalClose" class="btn-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
