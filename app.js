@@ -4,7 +4,7 @@
  */
 const CONFIG = {
   version: "1.0.0",
-  installerSha256: "3DA0F5B94AE75111FC3FC63B359A1CC05B2FA26F68AFF3C0143DEF80D9F02340",
+  installerSha256: "CF293F67533C777F6759E8B66452BD0FF8F6DB71A0D3ABA17155E546C506BB66",
   downloads: {
     github: "https://github.com/easyhjf/tablejet/releases/latest",
     issues: "https://github.com/easyhjf/tablejet/issues",
